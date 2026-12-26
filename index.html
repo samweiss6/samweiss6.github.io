@@ -8,125 +8,105 @@
 <meta property="og:title" content="Sam Weiss, IT support in Chicago">
 <meta property="og:description" content="IT graduate (FSU, December 2026). Computer repair, A/V support and a documented security lab.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238fd3f4'/%3E%3Cpath d='M16 4l3 7 7-1-5 6 5 6-7-1-3 7-3-7-7 1 5-6-5-6 7 1z' fill='%23d0112b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
 <style>
 /* Sky blue, white and red from the Chicago flag; Overpass from road signs */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a24);--ink:light-dark(#10202b,#eaf5fb);--sky:light-dark(#8fd3f4,#12425c);--red:light-dark(#c40f28,#ff7a86);--soft:light-dark(#465966,#b3c7d3);--line:light-dark(#10202b2e,#eaf5fb33)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a24);--ink:light-dark(#10202b,#eaf5fb);--sky:light-dark(#8fd3f4,#12425c);--red:light-dark(#c40f28,#ff7a86);--soft:light-dark(#465966,#b3c7d3);--line:light-dark(#10202b2e,#eaf5fb33);--prompt:light-dark(#12425c,#8fd3f4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0}h1,h2,h3{line-height:1.1;font-weight:800;text-wrap:balance}
-h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
 a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.lead{max-width:62ch;margin-top:14px}.sky{background:var(--sky)}
+b,dt{font-weight:600}dt{margin-top:12px}.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:24px;font-weight:600}.links a{padding:8px 0}.lead{max-width:62ch;margin-top:16px}.sky{background:var(--sky)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>if(!location.hash||location.hash==="#terminal")document.documentElement.classList.add("cli")</script>
 </head>
 <body>
+<style>
+/* The terminal is the opening view. A script in <head> adds .cli to <html>; without JavaScript the standard page shows instead. */
+#terminal{display:none}:root.cli{color-scheme:dark}.cli body>header,.cli main,.cli footer{display:none}
+.cli #terminal{display:flex;flex-direction:column;height:100vh;height:100dvh;font:15px/1.6 "Overpass Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none}
+#terminal>*{padding-inline:max(5vw,16px)}
+.tbar{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;background:var(--sky)}.tbar span{margin-right:auto;font-weight:600}.tbar a{padding:12px 0;text-decoration:none}.tbar a:hover{text-decoration:underline}
+.log{flex:1;min-height:0;overflow-y:auto;padding-block:24px;white-space:pre-wrap;overflow-wrap:anywhere}.log:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.log>*{max-width:88ch}.log>*+*{margin-top:12px}.log .cmd{margin-top:28px}.log .cmd,.tform label{color:var(--prompt);font-weight:600}.log .err{color:var(--red)}
+.log h1{font-size:clamp(20px,2.6vw,28px);line-height:1.3;margin-top:24px}.log svg{display:block;width:min(100%,560px);height:auto;fill:var(--prompt)}
+.log img{display:block;width:min(100%,440px);height:auto;border:1px solid var(--line)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px;border-top:1px solid var(--line)}
+.keys button{padding:8px 12px;border:1px solid var(--soft);background:none;color:inherit;font:inherit;line-height:20px;cursor:pointer}.keys button:hover{background:var(--ink);color:var(--bg)}.keys button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tform{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line)}.tform:focus-within{box-shadow:inset 0 2px var(--prompt)}
+.tform input{flex:1;height:52px;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:16px}
+@media(max-width:480px){.cli #terminal{font-size:14px}.tbar{gap:0 16px}.keys button{padding:8px}}
+@media(max-width:380px){.cli #terminal{font-size:13px}.tbar{gap:0 12px}.keys{gap:8px 4px}}
+</style>
+<section id="terminal" aria-label="Terminal version of this site">
+<div class="tbar"><span>Sam Weiss</span><a href="mailto:weissgraphic@gmail.com">Email</a><a href="sam-weiss-resume.pdf">Resume</a><a href="#page">Standard page</a></div>
+<div class="log" role="log" aria-label="Terminal output" tabindex="0"></div>
+<div class="keys" role="group" aria-label="Commands"></div>
+<form class="tform"><label for="cmd">sam@chicago:~$</label><input id="cmd" type="text" aria-label="Type a command" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
+</section>
+
 
 <style>
 nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;padding:12px max(5vw,16px)}
-nav a{padding:10px 0;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}nav a:first-child{font-weight:800;margin-right:auto}
+nav a{padding:12px 0;text-decoration:none}nav a:hover{text-decoration:underline}nav a:first-child{font-weight:600;margin-right:auto}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(20px,3vw,40px)}
-h1{font-size:clamp(36px,5vw,52px);line-height:1.05}.hero p{margin-top:18px;font-size:18px;max-width:46ch}
-.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.go a{padding:13px 20px;border:2px solid var(--ink);font-weight:800;text-decoration:none}.go a:first-child{background:var(--ink);color:var(--bg)}.go a:hover{text-decoration:underline}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.05}.hero p{margin-top:20px;font-size:18px;max-width:46ch}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.go a{padding:12px 20px;border:2px solid var(--ink);font-weight:600;text-decoration:none}.go a:first-child{background:var(--ink);color:var(--bg)}.go a:hover{text-decoration:underline}
 .hero svg{width:100%;height:auto;display:block}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){nav{gap:0 12px;font-size:15px}}@media(max-width:380px){nav{gap:0 10px;font-size:14px}}
 </style>
-<header class="sky">
-<nav aria-label="Main"><a href="#top" id="top">Sam Weiss</a><a href="#lab">Lab</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<header class="sky" id="page">
+<nav aria-label="Main"><a href="#top" id="top">Sam Weiss</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 <div class="band" style="padding-top:0"><div class="in hero">
 <div>
 <h1>I’m Sam. I fix computers and figure out why they broke.</h1>
 <p>I have a B.S. in Information Technology from Florida State (December 2026). I’ve built and repaired PCs since 2016. I live in Chicago and I’m looking for an IT support role starting January 2027.</p>
-<div class="go"><a href="mailto:weissgraphic@gmail.com">Email me</a><a href="sam-weiss-resume.pdf">Resume (PDF)</a><a href="https://www.linkedin.com/in/samweiss6">LinkedIn</a><a href="https://github.com/samweiss6">GitHub</a></div>
+<div class="go"><a href="mailto:weissgraphic@gmail.com">Email me</a><a href="sam-weiss-resume.pdf">Resume (PDF)</a></div>
+<div class="links" style="margin-top:12px"><a href="https://www.linkedin.com/in/samweiss6">LinkedIn</a><a href="https://github.com/samweiss6">GitHub</a><a href="#terminal" data-terminal hidden>Terminal</a></div>
 </div>
-<svg viewBox="0 0 640 440" role="img" aria-label="Drawing of a laptop running the security lab: a Kali Linux window sends traffic to a target machine while a Kibana chart shows the spike">
+<svg viewBox="0 0 640 440" role="img" aria-label="Drawing of a laptop with a terminal open: Sam Weiss, IT support">
 <path d="M70 408H610L640 440H110z" fill="#0b2a3b" opacity=".2"/>
 <rect x="66" y="14" width="508" height="346" rx="18" fill="#26343d"/><rect x="66" y="14" width="508" height="5" rx="2.500" fill="#6d808c"/>
 <rect x="82" y="32" width="476" height="308" fill="#f4fbff"/>
-<path d="M82 32H558V340z" fill="#d9f0fb"/>
-<g font-family="Overpass,system-ui,sans-serif" font-weight="800" font-size="21">
-<rect x="106" y="58" width="186" height="120" fill="#0b2a3b" opacity=".18"/><rect x="100" y="52" width="186" height="120" fill="#14232d"/>
-<text x="114" y="80" fill="#fff">Kali Linux</text>
-<g fill="#8fd3f4"><rect x="114" y="98" width="86" height="7"/><rect x="114" y="114" width="142" height="7"/><rect x="114" y="130" width="112" height="7"/><rect x="114" y="146" width="12" height="13" fill="#fff"/></g>
-<rect x="366" y="58" width="174" height="120" fill="#0b2a3b" opacity=".18"/><rect x="360" y="52" width="174" height="120" fill="#c40f28"/>
-<text x="374" y="80" fill="#fff">Target</text>
-<g fill="#fff"><rect x="374" y="96" width="146" height="18" opacity=".9"/><rect x="374" y="120" width="146" height="18" opacity=".9"/><rect x="374" y="144" width="146" height="18" opacity=".9"/></g>
-<g fill="#c40f28"><circle cx="386" cy="105" r="4"/><circle cx="386" cy="129" r="4"/><circle cx="386" cy="153" r="4"/></g>
-<path d="M294 112H346" stroke="#14232d" stroke-width="5" stroke-dasharray="9 7"/><path d="M340 101l16 11-16 11z" fill="#14232d"/>
-<rect x="106" y="202" width="434" height="122" fill="#0b2a3b" opacity=".18"/><rect x="100" y="196" width="434" height="122" fill="#fff"/>
-<text x="114" y="224" fill="#14232d">Kibana</text>
-<path d="M114 300H520" stroke="#14232d" stroke-width="2"/>
-<path d="M340 300C352 300 352 212 358 212S364 300 376 300z" fill="#c40f28"/>
-<text x="378" y="230" fill="#14232d">port scan</text>
-</g>
+<rect x="82" y="32" width="476" height="308" fill="#14232d"/><rect x="82" y="32" width="476" height="32" fill="#8fd3f4"/>
+<text x="98" y="55" font-family="Overpass,system-ui,sans-serif" font-weight="800" font-size="18" fill="#14232d">Terminal</text>
+<g font-family="'Overpass Mono',ui-monospace,Menlo,monospace" font-size="20" fill="#fff">
+<g fill="#8fd3f4" font-weight="600"><text x="102" y="104">$ whoami</text><text x="102" y="180">$ skills</text><text x="102" y="286">$</text></g>
+<text x="102" y="134">Sam Weiss, IT support</text><text x="102" y="210">Hardware, Windows, macOS,</text><text x="102" y="240">Linux, Microsoft 365</text>
+</g><rect x="126" y="269" width="12" height="21" fill="#c40f28"/>
 <path d="M20 360H620L606 394Q602 408 586 408H54Q38 408 34 394z" fill="#b9c8d1"/><path d="M20 360H620L617 368H23z" fill="#eef5f9"/><path d="M262 360H378Q376 374 362 374H278Q264 374 262 360z" fill="#8497a3"/>
 </svg>
 </div></div>
 </header>
 
-<style>
-.fix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:36px}
-.fix article{border-top:3px solid var(--ink);padding-top:16px}.fix dl{margin-top:12px}
-dt{font-weight:800;margin-top:12px}.fix dt:last-of-type{color:var(--red)}
-@media(max-width:800px){.fix{grid-template-columns:minmax(0,1fr)}}
-</style>
 <main>
-<section class="band" id="lab"><div class="in">
-<h2>A security lab that fits on one laptop</h2>
-<p class="lead">For an independent study at FSU I built an isolated network on an M1 MacBook with 8 GB of memory: one machine to attack from, one to attack, and a monitoring system watching the traffic. Getting it running took more troubleshooting than the attacks did.</p>
-<div class="fix">
-<article><h3>The planned tools wouldn’t run</h3><dl><dt>Cause</dt><dd>VirtualBox can’t run x86 guests on Apple Silicon, and Splunk has no ARM version.</dd><dt>Fix</dt><dd>I switched to UTM, which can emulate x86, and replaced Splunk with Elastic and Kibana running natively on the Mac.</dd></dl></article>
-<article><h3>The Kali installer looked frozen</h3><dl><dt>Cause</dt><dd>UTM had attached the installer as an emulated USB drive, which was too slow to boot from.</dd><dt>Fix</dt><dd>I changed the drive’s interface to VirtIO, and it booted quickly.</dd></dl></article>
-<article><h3>Then the screen went blank</h3><dl><dt>Cause</dt><dd>The virtual display stopped working as soon as the Linux kernel loaded.</dd><dt>Fix</dt><dd>I installed Kali in text mode over a serial console, then managed it over SSH.</dd></dl></article>
-</div>
-</div></section>
-
 <style>
-.att{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:32px;align-items:start}
-.row{margin-bottom:18px}.row div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.row b{font-weight:800}
-.bar{height:22px;background:var(--ink);margin-top:5px}.row:first-child .bar{background:var(--red)}
-.note{font-size:15px}.att img{width:100%;height:auto;display:block;background:#fff}.att figcaption{margin-top:10px;font-size:15px}
-.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:22px;font-weight:800}.links a{padding:8px 0}
-@media(max-width:800px){.att{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band sky"><div class="in">
-<h2>The port scan was loud. The break&#8209;ins were quiet.</h2>
-<p class="lead">I ran five attacks on the target and found all five in the captured network traffic. The scan was obvious on a chart. The Samba exploit opened a remote shell and left only eight records.</p>
-<div class="att">
-<div>
-<div class="row"><div><b>Port scan (nmap)</b><span>about 65,000</span></div><div class="bar" style="width:100%"></div></div>
-<div class="row"><div><b>FTP password guessing (Hydra)</b><span>72</span></div><div class="bar" style="width:38.600%"></div></div>
-<div class="row"><div><b>Open root shell, port 1524 (netcat)</b><span>30</span></div><div class="bar" style="width:30.700%"></div></div>
-<div class="row"><div><b>UnrealIRCd backdoor (Metasploit)</b><span>25</span></div><div class="bar" style="width:29%"></div></div>
-<div class="row"><div><b>Samba exploit (Metasploit)</b><span>8</span></div><div class="bar" style="width:18.800%"></div></div>
-<p class="note">Network flows recorded by Packetbeat on November 8, 2026. Bars use a log scale; on a normal scale the last four would be invisible.</p>
-</div>
-<figure><img src="kibana.jpg" width="1300" height="640" alt="Kibana chart of connections over time, flat except for one spike above 60,000 just after 15:00"><figcaption>The scan in Kibana. The other four attacks happened in the minutes after it and don’t show up at this scale.</figcaption>
-<div class="links"><a href="https://github.com/samweiss6/virtualized-security-lab/blob/main/REPORT.md">Read the report</a><a href="https://github.com/samweiss6/virtualized-security-lab">See the repo</a></div></figure>
-</div>
-</div></section>
-
-<style>
-.list>*{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:6px 40px;padding:24px 0;border-top:1px solid var(--line)}
-.list{margin-top:30px}.list small{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-top:6px;line-height:1.4}.list p{max-width:64ch}
-@media(max-width:700px){.list>*{grid-template-columns:minmax(0,1fr)}}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(24px,3vw,40px);margin-top:32px}
+.work img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line)}
+.work a+h3{margin-top:20px}.work small{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-top:4px;line-height:1.4}.work p{max-width:64ch;margin-top:8px}
+@media(max-width:800px){.work{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="projects"><div class="in">
 <h2>Projects</h2>
-<div class="list">
-<article><h3>Project Annie website<small>FSU team project, fall 2025</small></h3><p>Project Annie is a childcare nonprofit in Tallahassee. I worked on the student team that redesigned its site, from client meetings through front-end work and testing. We built it in Next.js and Tailwind CSS, with TinaCMS so staff can edit pages without code. <a href="https://www.projectannieinc.com/">Visit projectannieinc.com</a></p></article>
-<article><h3>Classroom projector support<small>FSU</small></h3><p>I looked into recurring problems with FSU’s classroom projector system, troubleshot the causes and documented a redesigned setup and support process.</p></article>
-<article><h3>Business management system<small>FSU, 2025</small></h3><p>I worked with a business client and a professional software engineer to define what the system needed to do, then delivered a proposal and prototype.</p></article>
-<article><h3>Dollar<small>Prototype, not launched</small></h3><p>A budgeting app for college students that tracks financial aid, designed and built in HTML and CSS.</p></article>
+<div class="work">
+<article id="lab"><a href="https://github.com/samweiss6/virtualized-security-lab"><img src="security-lab.jpg" width="1100" height="688" loading="lazy" alt="Two lab screenshots: a Kibana traffic chart with a tall spike followed by smaller bumps, and a terminal showing root access on the test machine"></a><h3>Virtualized security lab<small>FSU independent study, fall 2026</small></h3><p>I built an isolated network on one laptop, attacked a test machine from Kali Linux, and found all five attacks in the traffic with Elastic and Kibana. Getting it running took the most work: VirtualBox couldn’t run x86 guests on Apple Silicon, so I moved to UTM, and when Kali’s display failed I installed it over a serial console. <a href="https://github.com/samweiss6/virtualized-security-lab/blob/main/REPORT.md">Read the report</a></p></article>
+<article><a href="https://www.projectannieinc.com/"><img src="project-annie.jpg" width="1100" height="688" loading="lazy" alt="Project Annie home page, with buttons to enroll a child or donate"></a><h3>Project Annie website<small>FSU team project, fall 2025</small></h3><p>Project Annie is a childcare nonprofit in Tallahassee. I worked on the student team that redesigned its site, from client meetings through front-end work and testing. We built it in Next.js and Tailwind CSS, with TinaCMS so staff can edit pages without code. <a href="https://www.projectannieinc.com/">Visit projectannieinc.com</a></p></article>
+<article><a href="https://www.figma.com/design/ZnHbxckCNdp3LWlCEQvUhN/ENABLE-PULSE-REDESIGN"><img src="enable-pulse.jpg" width="976" height="610" loading="lazy" alt="ENABLE Pulse dashboard design with sales figures, a sales map and a traffic chart"></a><h3>ENABLE Pulse<small>Business management system, FSU, 2025</small></h3><p>I worked with a business client and a professional software engineer to define what the system needed to do, then delivered a proposal and prototype. I redesigned the interface in Figma so its data is easier to view. The figures shown are sample data. <a href="https://www.figma.com/design/ZnHbxckCNdp3LWlCEQvUhN/ENABLE-PULSE-REDESIGN">Open the Figma file</a></p></article>
 </div>
 </div></section>
 
-<style>.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(36px,5vw,72px)}.two .list>*{grid-template-columns:minmax(0,1fr)}.sky .list>*{border-color:var(--ink)}.sky small{color:inherit}.side h2{font-size:26px}.side dl{margin:0 0 36px}.side dd{margin-top:2px}
+<style>
+.list>*{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:8px 40px;padding:24px 0;border-top:1px solid var(--line)}
+.list{margin-top:32px}.list small{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-top:4px;line-height:1.4}.list p{max-width:64ch}
+@media(max-width:700px){.list>*{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:first baseline}.two .list>*{grid-template-columns:minmax(0,1fr)}.sky .list>*{border-color:var(--ink)}.sky small{color:inherit}.side h2{font-size:26px}.side dl{margin:0 0 36px}.side dd{margin-top:4px}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="band sky" id="experience"><div class="in two">
 <div>
@@ -151,7 +131,7 @@ dt{font-weight:800;margin-top:12px}.fix dt:last-of-type{color:var(--red)}
 <h2>Certifications</h2>
 <dl><dt>Microsoft Azure Fundamentals (AZ-900)</dt><dd>Passed November 2026</dd><dt>CompTIA Security+ (SY0-701)</dt><dd>Exam scheduled for January 2027</dd></dl>
 <h2>Education</h2>
-<dl style="margin:0"><dt>B.S. Information Technology</dt><dd>Florida State University, December 2026. Dean’s List, fall 2025.</dd><dt>A.S. Computer Software Engineering</dt><dd>Florida Gulf Coast University, 2022, earned during high school.</dd></dl>
+<dl style="margin:0"><dt>B.S. Information Technology</dt><dd>Florida State University, December 2026. Dean’s List, fall 2025.</dd></dl>
 </div>
 </div></section>
 </main>
@@ -159,8 +139,103 @@ dt{font-weight:800;margin-top:12px}.fix dt:last-of-type{color:var(--red)}
 <footer class="band" id="contact"><div class="in">
 <h2>Hiring for IT support in Chicago?</h2>
 <p class="lead">I can start in January 2027. Email is the best way to reach me.</p>
-<p style="margin-top:20px;font-size:clamp(20px,4.500vw,34px);font-weight:800"><a href="mailto:weissgraphic@gmail.com">weissgraphic@gmail.com</a></p>
+<p style="margin-top:20px;font-size:clamp(20px,4.500vw,34px);font-weight:600"><a href="mailto:weissgraphic@gmail.com">weissgraphic@gmail.com</a></p>
 <div class="links"><a href="https://www.linkedin.com/in/samweiss6">LinkedIn</a><a href="https://github.com/samweiss6">GitHub</a></div>
 </div></footer>
+
+<script>
+// The terminal reads its answers from the standard page's HTML, so facts only need editing in one place.
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement, section = $('#terminal'), log = $('.log', section), form = $('form', section), input = $('#cmd'), keys = $('.keys', section);
+  const text = el => el.textContent.trim();
+  const make = (tag, props) => Object.assign(document.createElement(tag), props);
+  const link = a => make('a', { href: a.href, textContent: text(a) });
+  // Text, links and the page's own pictures only. Typed input is never treated as HTML.
+  const inline = el => [...el.childNodes].map(n => n.nodeName === 'A' ? link(n) : n.textContent);
+  const print = (parts, cls, tag = 'p') => { const p = make(tag, { className: cls || '' }); p.append(...[].concat(parts)); log.append(p); };
+  const links = list => print(list.flatMap((a, i) => i ? ['\n', link(a)] : [link(a)]));
+  const entries = sel => $$(sel + ' article').forEach(a => {
+    const h = $('h3', a), img = $('img', a), name = make('b', { textContent: h.firstChild.textContent });
+    print([name, '\n', text($('small', h)), '\n', ...inline($('p', a))]);
+    if (img) log.append(img.cloneNode());
+  });
+  const facts = name => {
+    const h = $$('.side h2').find(x => text(x) === name);
+    $$('dt', h.nextElementSibling).forEach(dt => print([make('b', { textContent: text(dt) }), '\n' + text(dt.nextElementSibling)]));
+  };
+  const banner = () => {
+    const font = { S: '01111 10000 01110 00001 11110', A: '01110 10001 11111 10001 10001', M: '10001 11011 10101 10001 10001', W: '10001 10001 10101 11011 10001', E: '11111 10000 11110 10000 11111', I: '111 010 010 010 111' };
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'); let x = 0, d = '';
+    for (const c of 'SAM WEISS') {
+      if (c === ' ') { x += 3; continue; }
+      const rows = font[c].split(' ');
+      rows.forEach((r, y) => [...r].forEach((on, i) => { if (on === '1') d += `M${x + i} ${y}h.9v.9h-.9z`; }));
+      x += rows[0].length + 1;
+    }
+    const path = document.createElementNS(ns, 'path'); path.setAttribute('d', d);
+    svg.setAttribute('viewBox', `0 0 ${x - 1} 5`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Sam Weiss');
+    svg.append(path); log.append(svg);
+  };
+  const intro = () => {
+    banner(); print(text($('.hero h1')), '', 'h1'); print(text($('.hero p')));
+    print('Type help or press a button below. Prefer a regular website? Open the standard page at the top right.');
+  };
+  const commands = {
+    help: ['List the commands', () => print(Object.entries(commands).map(([n, c]) => n.padEnd(12) + c[0]).join('\n'))],
+    about: ['Who I am and what I’m looking for', () => print(text($('.hero p')))],
+    projects: ['Things I’ve worked on', () => entries('#projects')],
+    experience: ['Jobs and volunteer work', () => entries('#experience')],
+    skills: ['What I can do', () => facts('Skills')],
+    certs: ['Certifications', () => facts('Certifications')],
+    education: ['Degree', () => facts('Education')],
+    resume: ['Link to the PDF', () => links([$('.go a[href$=".pdf"]')])],
+    contact: ['Email, LinkedIn and GitHub', () => links($$('#contact a'))],
+    page: ['Open the standard page', () => { location.hash = 'page'; }],
+    banner: ['Show the opening screen', intro],
+    date: ['Current date and time', () => print(new Date().toString())],
+    echo: ['Print some text', words => print(words)],
+    clear: ['Clear the screen', () => log.replaceChildren()]
+  };
+  const aliases = { whoami: 'about', ls: 'help', portfolio: 'projects', lab: 'projects', certifications: 'certs' };
+  const history = []; let at = 0;
+  const run = line => {
+    const [typed, ...rest] = line.trim().split(/\s+/);
+    if (!typed) return;
+    history.push(line.trim()); at = history.length;
+    print('$ ' + line.trim(), 'cmd');
+    const start = log.lastElementChild, lower = typed.toLowerCase(), name = Object.hasOwn(aliases, lower) ? aliases[lower] : lower;
+    if (Object.hasOwn(commands, name)) commands[name][1](rest.join(' ')); else print('Command not found: ' + typed + '. Type help to see the list.', 'err');
+    // Show long answers from their first line.
+    log.scrollTop = start.isConnected ? start.offsetTop - log.offsetTop - 12 : 0;
+  };
+  form.addEventListener('submit', e => { e.preventDefault(); run(input.value); input.value = ''; });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      at = Math.min(history.length, Math.max(0, at + (e.key === 'ArrowUp' ? -1 : 1)));
+      input.value = history[at] || '';
+    } else if (e.key === 'Tab' && !e.shiftKey && input.value) {
+      const hits = Object.keys(commands).filter(n => n.startsWith(input.value.toLowerCase()));
+      if (hits.length === 1 && hits[0] !== input.value) { e.preventDefault(); input.value = hits[0]; }
+    }
+  });
+  ['about', 'projects', 'experience', 'skills', 'certs', 'contact', 'help'].forEach(n => {
+    const b = make('button', { type: 'button', textContent: n }); b.onclick = () => run(n); keys.append(b);
+  });
+  // Focus the prompt on computers only, so phones don't open the keyboard on arrival.
+  const ready = () => { if (root.classList.contains('cli') && matchMedia('(pointer:fine)').matches) input.focus({ preventScroll: true }); };
+  log.addEventListener('click', e => { if (!e.target.closest('a') && !String(getSelection())) ready(); });
+  // No hash or #terminal shows the terminal. Any other hash shows the standard page at that section.
+  addEventListener('hashchange', () => {
+    const id = location.hash.slice(1), cli = !id || id === 'terminal';
+    root.classList.toggle('cli', cli);
+    if (cli) ready(); else (document.getElementById(id) || document.body).scrollIntoView();
+  });
+  intro();
+  $$('[data-terminal]').forEach(el => { el.hidden = false; });
+  ready();
+})();
+</script>
 </body>
 </html>
